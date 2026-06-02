@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>F1 Live Dashboard</title>
+    <link rel="stylesheet" href="./styles.css?v=3" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script src="./app.js?v=3" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">F1</div>
+          <div>
+            <p class="eyebrow">OpenF1 Live Timing</p>
+            <h1>Race Control Pulse</h1>
+          </div>
+        </div>
+
+        <div class="session-strip" id="sessionSummary">
+          <span class="status-dot"></span>
+          <div>
+            <strong>Cargando sesion</strong>
+            <small>Sincronizando con OpenF1</small>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <select id="sessionSelect" class="control-select" aria-label="Sesion"></select>
+          <select id="driverSelect" class="control-select driver-select" aria-label="Piloto"></select>
+          <button id="autoRefreshBtn" class="tool-button is-active" type="button" title="Auto refresh" aria-label="Auto refresh">
+            <i data-lucide="radio-tower"></i>
+            <span>Auto</span>
+          </button>
+          <button id="refreshBtn" class="icon-button" type="button" title="Actualizar" aria-label="Actualizar">
+            <i data-lucide="refresh-cw"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel timing-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Clasificacion</p>
+              <h2>Torre de tiempos</h2>
+            </div>
+            <span class="mini-pill" id="driverCount">0 pilotos</span>
+          </div>
+          <div class="tower-head" aria-hidden="true">
+            <span>POS</span>
+            <span>Piloto</span>
+            <span>Gap</span>
+            <span>Vuelta</span>
+          </div>
+          <div id="timingTower" class="timing-tower" aria-live="polite"></div>
+        </section>
+
+        <section class="center-stage">
+          <div class="panel track-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Circuito</p>
+                <h2 id="trackTitle">Mapa de pista</h2>
+              </div>
+              <span class="mini-pill" id="lastUpdated">--</span>
+            </div>
+
+            <div class="track-stage">
+              <img id="circuitImage" class="circuit-image" alt="" />
+              <canvas id="trackCanvas" width="960" height="540"></canvas>
+              <div class="track-empty" id="trackEmpty">Esperando coordenadas de pista</div>
+            </div>
+          </div>
+
+          <div class="telemetry-grid">
+            <article class="panel driver-card" id="driverCard"></article>
+            <article class="panel metric-card">
+              <span>Velocidad</span>
+              <strong id="speedMetric">--</strong>
+              <div class="meter"><i id="speedMeter"></i></div>
+            </article>
+            <article class="panel metric-card">
+              <span>RPM</span>
+              <strong id="rpmMetric">--</strong>
+              <div class="meter rpm"><i id="rpmMeter"></i></div>
+            </article>
+            <article class="panel metric-card split">
+              <div>
+                <span>Throttle</span>
+                <strong id="throttleMetric">--</strong>
+              </div>
+              <div>
+                <span>Brake</span>
+                <strong id="brakeMetric">--</strong>
+              </div>
+            </article>
+            <article class="panel metric-card split">
+              <div>
+                <span>Gear</span>
+                <strong id="gearMetric">--</strong>
+              </div>
+              <div>
+                <span>DRS</span>
+                <strong id="drsMetric">--</strong>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <aside class="side-stack">
+          <section class="panel weather-panel">
+            <div class="panel-header compact">
+              <h2>Clima</h2>
+              <i data-lucide="cloud-sun"></i>
+            </div>
+            <div id="weatherGrid" class="weather-grid"></div>
+          </section>
+
+          <section class="panel feed-panel">
+            <div class="panel-header compact">
+              <h2>Race control</h2>
+              <i data-lucide="flag"></i>
+            </div>
+            <div id="raceControlFeed" class="event-feed"></div>
+          </section>
+
+          <section class="panel feed-panel short">
+            <div class="panel-header compact">
+              <h2>Pit lane</h2>
+              <i data-lucide="wrench"></i>
+            </div>
+            <div id="pitFeed" class="event-feed"></div>
+          </section>
+
+          <section class="panel feed-panel short">
+            <div class="panel-header compact">
+              <h2>Radio</h2>
+              <i data-lucide="volume-2"></i>
+            </div>
+            <div id="radioFeed" class="event-feed"></div>
+          </section>
+        </aside>
+
+        <section class="panel data-panel">
+          <div class="tabs" role="tablist" aria-label="Datos">
+            <button class="tab-button is-active" type="button" data-tab="laps">
+              <i data-lucide="timer"></i>
+              <span>Vueltas</span>
+            </button>
+            <button class="tab-button" type="button" data-tab="stints">
+              <i data-lucide="disc-3"></i>
+              <span>Neumaticos</span>
+            </button>
+            <button class="tab-button" type="button" data-tab="overtakes">
+              <i data-lucide="move-right"></i>
+              <span>Adelantamientos</span>
+            </button>
+            <button class="tab-button" type="button" data-tab="championship">
+              <i data-lucide="trophy"></i>
+              <span>Campeonato</span>
+            </button>
+          </div>
+          <div id="tabContent" class="tab-content"></div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

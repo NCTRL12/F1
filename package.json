@@ -1,0 +1,9 @@
+{
+  "name": "f1-live-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dashboard estetico de Formula 1 con datos de OpenF1 en tiempo real o historico reciente.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
